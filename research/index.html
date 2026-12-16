@@ -12,9 +12,10 @@
   <meta property="og:image" content="https://sigmamahdapuhka.github.io/assets/lev.jpg">
   <meta property="og:image:alt" content="Lev Kokovkin">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/style.css?v=2">
+  <script defer src="../assets/site.js"></script>
 </head>
-<body>
+<body id="top">
   <header class="shell">
     <a class="brand" href="../index.html">Lev Kokovkin</a>
     <nav aria-label="Main">
@@ -27,7 +28,7 @@
   <main class="page">
     <h1>Research</h1>
     <div class="layout">
-      <aside class="contents"><div><strong>Contents</strong><a href="#pestclef">PestCLEF 2026</a><a href="#dlmmdd">DLMMDD 2026</a></div></aside>
+      <aside class="contents"><div><strong>Contents</strong><a href="#pestclef">PestCLEF 2026</a><a href="#dlmmdd">DLMMDD 2026</a><a href="#packing">Square Packing</a><a href="#contact">Contact</a></div></aside>
       <article id="pestclef">
         <p class="kicker">CLEF 2026 · Working notes</p>
         <h2>Lexicon Engineering and Gradient Boosting for Plant Pest Relation Extraction</h2>
@@ -45,12 +46,50 @@
         <p>During training, I applied one to three edits such as cropping, blurring or compression at the image’s original resolution. Only then did I resize it for the network. The resulting EfficientNetV2-S model reached 98.67% accuracy on the private leaderboard.</p>
         <div class="links"><a href="https://github.com/sigmaMaHDaPuHKa/dlmmdd-sia">Code <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/sigmaMaHDaPuHKa/dlmmdd-sia/blob/main/best_italy.ipynb">Notebook <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/sigmaMaHDaPuHKa/dlmmdd-sia/tree/main/experiments">Experiments <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
       </article>
+      <article id="packing">
+        <p class="kicker">Kaggle · Interactive example</p>
+        <h2>How tightly can five squares fit?</h2>
+        <p>On Kaggle, I test and refine ways to pack identical squares into a larger one. Here’s a small version you can try. Four unit squares sit in the corners. How much space can you save by rotating the fifth?</p>
+        <figure class="packing">
+          <svg viewBox="-156 -156 312 312" role="img" aria-label="Four unit squares in the corners of a box, with a fifth square in the center">
+            <rect id="box" x="-150" y="-150" width="300" height="300" fill="none"/>
+            <g fill="#e1dad2">
+              <rect class="corner" x="-150" y="-150" width="100" height="100"/>
+              <rect class="corner" x="50" y="-150" width="100" height="100"/>
+              <rect class="corner" x="-150" y="50" width="100" height="100"/>
+              <rect class="corner" x="50" y="50" width="100" height="100"/>
+            </g>
+            <rect id="center" x="-50" y="-50" width="100" height="100" fill="#46695b"/>
+          </svg>
+          <figcaption>
+            <div class="packing-controls" hidden>
+              <label for="angle">Rotation <output id="degrees" for="angle">0°</output></label>
+              <input id="angle" type="range" min="0" max="45" value="28" step="1">
+              <div>Box side <output id="side" for="angle">3.000</output></div>
+            </div>
+            <p>At 0°, the box is 3 units wide. At 45°, it’s about 2.707 units wide. The five squares stay the same size.</p>
+          </figcaption>
+        </figure>
+        <p>In the competition, I check public solutions for overlaps and use linear programming to adjust the positions while keeping the angles fixed.</p>
+        <div class="links"><a href="https://www.kaggle.com/code/sigmaborov/squares-in-squares-certified-contact-polish">View Kaggle notebook <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+      </article>
+      <section class="contact" id="contact">
+        <h2>Get in touch</h2>
+        <p>I’m open to ML engineering roles and research collaborations. Email me a few lines about your project and how I could help.</p>
+        <div class="address">
+        <a class="mail" href="mailto:levkokovkin@gmail.com">levkokovkin@gmail.com</a>
+        <button type="button" class="copy" aria-label="Copy email address" title="Copy email address" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>
+        </button><span class="feedback" role="status"></span>
+      </div>
+        <div class="links"><a href="mailto:levkokovkin@gmail.com?subject=Machine%20learning%20opportunity">Discuss a role <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="mailto:levkokovkin@gmail.com?subject=Research%20collaboration">Collaborate <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+      </section>
     </div>
   </main>
   <footer>
     <div class="shell bottom">
       <span>© 2026 Lev Kokovkin</span>
-      <a href="mailto:levkokovkin@gmail.com">levkokovkin@gmail.com</a>
+      <a href="#top">Back to top ↑</a>
     </div>
   </footer>
 </body>

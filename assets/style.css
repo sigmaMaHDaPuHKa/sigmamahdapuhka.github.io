@@ -8,7 +8,7 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.25em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid currentColor;outline-offset:5px}
 h1,h2,h3,p,ul{margin:0}
-h1,h2,.brand,.kicker,nav,.contents strong,.mail{font-family:Montserrat,Arial,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.065em}
+h1,h2,.brand,.kicker,nav,.contents strong{font-family:Montserrat,Arial,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.065em}
 h1{font-size:27px;line-height:1.3;text-align:center;letter-spacing:.11em}
 h2{font-size:20px;line-height:1.4;margin-bottom:18px}
 h3{font-size:22px;line-height:1.45;font-weight:600;letter-spacing:-.02em}
@@ -18,7 +18,7 @@ header,.bottom{justify-content:space-between}
 header{padding-block:26px}
 header a,.profiles a,.mail,.listing a,.contents a{text-decoration:none}
 nav{font-size:13px;gap:34px}
-nav a{padding:4px 0;border-bottom:2px solid transparent}
+nav a{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;min-width:42px;padding:4px 0;border-bottom:2px solid transparent}
 nav a[aria-current],nav a:hover{border-color:currentColor}
 nav svg,.links svg,.more svg{width:1em;height:1em;vertical-align:-.13em}
 main{flex:1}
@@ -27,10 +27,10 @@ main{flex:1}
 .signature{font:400 clamp(70px,8.2vw,98px)/.93 Aurore,cursive;text-transform:none;text-align:left;letter-spacing:-.015em;margin:22px 0 17px -2px;color:#100f0e}
 .role{font-size:18px;font-weight:600;margin-bottom:2px}
 .affiliation{font-size:15px;color:var(--gray)}
-.mail{font-size:13px;gap:10px;width:fit-content;margin-top:23px;letter-spacing:.045em}
+.mail{font-size:15px;gap:9px;min-height:44px;font-weight:500;letter-spacing:.005em}
 .mail:hover{text-decoration:underline}
-.profiles{gap:20px;margin:17px 0 0 -6px}
-.profiles a{display:grid;place-items:center;width:34px;height:36px;transition:transform .18s ease}
+.profiles{gap:12px;margin:3px 0 0 -12px}
+.profiles a{display:grid;place-items:center;width:44px;height:44px;transition:transform .18s ease}
 .profiles a:hover{transform:translateY(-3px)}
 .profiles svg,.mail svg{height:20px;width:20px;fill:currentColor}
 .summary{width:min(820px,88%);margin:0 auto 100px;border-top:1px solid var(--line);padding-top:48px}
@@ -49,7 +49,7 @@ main{flex:1}
 .contents{position:absolute;left:calc(100% + 50px);top:0;width:180px;height:100%}
 .contents>div{position:sticky;top:44px}
 .contents strong{display:block;margin-bottom:9px}
-.contents a{display:block;border-left:2px solid var(--line);font-size:13px;padding:4px 0 4px 15px}
+.contents a{display:block;border-left:2px solid var(--line);font-size:13px;padding:7px 0 7px 15px}
 .contents a:hover{border-color:var(--ink);text-decoration:underline}
 section,article{scroll-margin:32px}
 .layout section+section,.layout article+article{margin-top:56px}
@@ -59,11 +59,39 @@ article h2{text-transform:none;font-size:clamp(23px,3vw,28px);line-height:1.35;l
 .layout li+li{margin-top:3px}
 .layout .kicker{margin-bottom:10px}
 .layout .note{font-size:14px;color:var(--gray);margin-top:9px}
-.links{gap:22px;flex-wrap:wrap}
+.links{gap:2px 22px;flex-wrap:wrap}
 .talk{display:grid;grid-template-columns:96px 1fr;gap:14px;padding-block:15px;border-top:1px solid var(--line)}
 .talk time{color:var(--gray);font-size:14px}
 footer{border-top:1px solid var(--line)}
 .bottom{font-size:13px;color:var(--gray);padding-block:30px}
+
+.role a{text-decoration-color:#ada49b}
+.role a:hover{text-decoration-color:currentColor}
+.address,.availability,.availability a,.links a,.bottom a,.more{display:flex;align-items:center}
+.availability{gap:18px;margin:16px 0 9px}
+.availability a{gap:5px;min-height:44px;text-decoration:none;font-size:14px;font-weight:600}
+.availability a:first-child{color:#2e614b}
+.availability a:first-child::before{content:"";width:8px;height:8px;background:#41785c;border-radius:50%;margin-right:3px}
+.availability a:hover{text-decoration:underline}
+.availability svg{width:15px;height:15px}
+.address{position:relative;gap:3px}
+.copy{width:44px;height:44px;border:0;border-radius:50%;padding:12px;background:none;color:var(--gray);cursor:pointer}
+.copy:hover,.copy:focus-visible{background:#e8e3dd;color:var(--ink)}
+.copy svg{display:block;width:19px;height:19px}
+.feedback:not(:empty){position:absolute;bottom:100%;left:0;padding:5px 12px;border-radius:6px;color:white;background:var(--ink);font-size:13px}
+.contact{margin-top:64px;border-top:1px solid var(--line);padding-top:38px}
+.contact p{max-width:60ch}
+.contact .address{margin-top:12px}
+.contact .links{margin-top:2px}
+.links a,.more,.bottom a{min-height:44px;gap:5px;width:fit-content}
+.links a{white-space:nowrap}
+.packing{display:grid;grid-template-columns:42% 1fr;gap:32px;align-items:center;margin:26px 0;padding:24px 0;border-block:1px solid var(--line)}
+.packing svg{width:100%;stroke:var(--ink);stroke-width:1.6}
+.packing figcaption{font-size:14px}
+.packing-controls{margin-bottom:20px;font-size:15px;font-weight:600}
+.packing-controls label,.packing-controls div{display:flex;justify-content:space-between}
+.packing output{font-variant-numeric:tabular-nums}
+.packing input{width:100%;margin:2px 0;accent-color:#38624f;cursor:pointer;height:44px;display:block}
 @media(max-width:1110px){
  .contents{display:none}
 }
@@ -72,7 +100,7 @@ footer{border-top:1px solid var(--line)}
  .brand{font-size:14px}
  nav{gap:18px;font-size:12px}
  .intro{gap:5%;grid-template-columns:1fr 42%}
- .mail{font-size:11px}
+ .mail{font-size:14px}
  .role{font-size:16px}
  .affiliation{font-size:13px}
  .profiles{gap:12px}
@@ -81,15 +109,15 @@ footer{border-top:1px solid var(--line)}
  .listing b{font-size:16px}
 }
 @media(max-width:600px){
- header{flex-direction:column;gap:14px}
- nav{width:100%;justify-content:center;gap:clamp(14px,5vw,25px)}
- .intro{display:flex;flex-direction:column-reverse;gap:36px;padding:30px 0 55px;text-align:center}
- .portrait{width:min(56vw,233px);aspect-ratio:.86}
+ header{flex-direction:column;gap:5px}
+ nav{width:100%;justify-content:center;gap:clamp(10px,4vw,25px)}
+ .intro{display:flex;flex-direction:column-reverse;gap:28px;padding:16px 0 46px;text-align:center}
+ .portrait{width:min(53vw,220px);aspect-ratio:.86}
  .signature{text-align:center;font-size:clamp(50px,13vw,74px);margin:0 0 12px;line-height:1.1}
  .signature br{display:none}
- .mail,.profiles{margin-inline:auto;justify-content:center}
- .mail{margin-top:18px;font-size:12px}
- .profiles{gap:18px;margin-top:12px}
+ .profiles{margin-inline:auto;justify-content:center}
+ .address,.availability{justify-content:center}
+ .profiles{gap:10px;margin-top:0}
  .page{padding:30px 0 72px}
  .layout{margin-top:42px}
  .layout section+section,.layout article+article{margin-top:40px}
@@ -100,4 +128,27 @@ footer{border-top:1px solid var(--line)}
  .talk{grid-template-columns:1fr;gap:3px}
  h2{font-size:18px}
  h1{font-size:24px}
+}
+
+@media(max-width:760px){
+ .availability{gap:13px;margin:10px 0 2px}
+ .availability a{font-size:13px}
+ .contact{margin-top:42px;padding-top:30px}
+ .contact .address{justify-content:flex-start}
+ .links{gap:1px 16px;font-size:14px}
+}
+@media(max-width:520px){
+ .packing{grid-template-columns:1fr;gap:18px}
+ .packing svg{max-width:210px;margin:auto}
+ .packing-controls{margin-bottom:12px}
+ .contact .links{column-gap:17px}
+ .contact .links{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));max-width:275px}
+}
+@media(max-width:370px){
+ nav{font-size:11px}
+ .intro{width:94%}
+ .availability{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .profiles a:hover{transform:none}
 }
