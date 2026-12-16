@@ -18,12 +18,8 @@ header,.bottom{justify-content:space-between}
 header{padding-block:26px}
 .brand{display:inline-flex;align-items:center;min-height:44px}
 header a,.profiles a,.mail,.listing a,.contents a{text-decoration:none}
-nav{font-size:13px;gap:34px}
+nav{font-size:13px;gap:clamp(16px,2.4vw,32px)}
 nav a{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;min-width:42px;padding:4px 0;border-bottom:2px solid transparent}
-.cv-links{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.cv-links a{padding-inline:3px}
-.cv-links::before{content:"";width:1px;height:13px;background:#a49e97;order:1}
-.cv-links a:last-child{order:2;min-width:34px}
 nav a[aria-current],nav a:hover{border-color:currentColor}
 nav svg,.links svg,.more svg{width:1em;height:1em;vertical-align:-.13em}
 main{flex:1}
@@ -35,10 +31,15 @@ main{flex:1}
 .affiliation{font-size:15px;color:var(--gray)}
 .mail{font-size:15px;gap:9px;min-height:44px;font-weight:500;letter-spacing:.005em}
 .mail:hover{text-decoration:underline}
-.profiles{gap:7px;margin:3px 0 0 -12px}
+.profiles{gap:10px;margin:7px 0 0 -11px}
 .profiles a{display:grid;place-items:center;width:44px;height:44px;transition:transform .18s ease}
 .profiles a:hover{transform:translateY(-3px)}
-.profiles svg,.mail svg{height:20px;width:20px;fill:currentColor}
+.profiles img,.mail img,.contact .links img{display:block;width:22px;height:22px;object-fit:contain;opacity:.92}
+.mail img,.contact .links img{width:19px;height:19px}
+.intro .mail{font:500 13px/1.5 Jakarta,Arial,sans-serif;letter-spacing:.075em;text-transform:uppercase;gap:11px}
+.contact .links a[aria-label]{gap:7px}
+header nav a[href*=".pdf"]{min-width:32px}
+@media(max-width:760px){.intro .mail{font-size:12px;letter-spacing:.05em}}
 .summary{width:min(760px,90%);margin:0 auto 100px;border-top:1px solid var(--line);padding-top:48px}
 .summary>p{font-size:clamp(19px,2.1vw,25px);line-height:1.62;letter-spacing:-.022em;max-width:760px;text-wrap:pretty}
 .more,.links{font-size:15px;font-weight:600}
@@ -116,9 +117,7 @@ footer{border-top:1px solid var(--line)}
 }
 @media(max-width:650px){
  header{flex-direction:column;gap:0;padding-block:6px}
- header nav{width:100%;justify-content:center;gap:clamp(6px,3vw,19px)}
- .cv-links{gap:2px}
- .cv-links a:last-child{min-width:32px}
+ header nav{width:100%;max-width:400px;justify-content:space-between;gap:0;font-size:clamp(10.5px,3vw,12px);letter-spacing:.04em}
  .intro{grid-template-areas:"portrait" "identity";grid-template-columns:100%;row-gap:clamp(20px,3svh,28px);padding:14px 0 44px;text-align:center}
  .portrait{width:clamp(150px,min(54vw,27svh),215px);aspect-ratio:.86}
  .signature{text-align:center;font-size:clamp(50px,13vw,74px);margin:0 0 12px;line-height:1.1}
@@ -155,7 +154,7 @@ footer{border-top:1px solid var(--line)}
 @media(max-width:370px){
  nav{font-size:11px}
  .intro{width:94%}
- header nav{gap:7px}
+ header nav{font-size:10.5px;letter-spacing:.02em}
  .availability{gap:12px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -185,7 +184,7 @@ footer{border-top:1px solid var(--line)}
 }
 @media(min-width:540px) and (max-width:650px) and (max-height:450px){
  header{flex-direction:row}
- header nav{width:auto;gap:12px}
+ header nav{width:auto;gap:10px;font-size:11px}
  .intro{grid-template-areas:"identity portrait";grid-template-columns:58% 38%;column-gap:4%;text-align:left;padding-top:12px}
  .portrait{width:min(100%,60svh);aspect-ratio:1200/1482;align-self:start}
  .signature{text-align:left;font-size:clamp(46px,8.5vw,55px)}
