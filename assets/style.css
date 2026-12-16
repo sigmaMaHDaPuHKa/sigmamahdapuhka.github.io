@@ -16,14 +16,20 @@ h3{font-size:22px;line-height:1.45;font-weight:600;letter-spacing:-.02em}
 header,.bottom,nav,.profiles,.links,.mail{display:flex;align-items:center}
 header,.bottom{justify-content:space-between}
 header{padding-block:26px}
+.brand{display:inline-flex;align-items:center;min-height:44px}
 header a,.profiles a,.mail,.listing a,.contents a{text-decoration:none}
 nav{font-size:13px;gap:34px}
 nav a{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;min-width:42px;padding:4px 0;border-bottom:2px solid transparent}
+.cv-links{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.cv-links a{padding-inline:3px}
+.cv-links::before{content:"";width:1px;height:13px;background:#a49e97;order:1}
+.cv-links a:last-child{order:2;min-width:34px}
 nav a[aria-current],nav a:hover{border-color:currentColor}
 nav svg,.links svg,.more svg{width:1em;height:1em;vertical-align:-.13em}
 main{flex:1}
-.intro{display:grid;grid-template-columns:1fr 40%;align-items:center;gap:8%;width:min(830px,88%);margin:0 auto;padding-block:clamp(74px,10vh,120px) clamp(90px,13vh,146px)}
-.portrait{width:100%;height:auto;aspect-ratio: .81;border-radius:50%;object-fit:cover}
+.intro{display:grid;grid-template-areas:"identity portrait";grid-template-columns:minmax(0,1fr) 44%;align-items:center;column-gap:7%;width:min(760px,90%);margin:0 auto;padding-block:clamp(35px,8svh,90px) clamp(60px,10svh,112px)}
+.identity{grid-area:identity;min-width:0}
+.portrait{grid-area:portrait;justify-self:center;display:block;width:100%;min-width:0;height:auto;aspect-ratio:1200/1482;border-radius:50%;object-fit:cover;object-position:center;background:#d7d4d0}
 .signature{font:400 clamp(70px,8.2vw,98px)/.93 Aurore,cursive;text-transform:none;text-align:left;letter-spacing:-.015em;margin:22px 0 17px -2px;color:#100f0e}
 .role{font-size:18px;font-weight:600;margin-bottom:2px}
 .affiliation{font-size:15px;color:var(--gray)}
@@ -33,7 +39,7 @@ main{flex:1}
 .profiles a{display:grid;place-items:center;width:44px;height:44px;transition:transform .18s ease}
 .profiles a:hover{transform:translateY(-3px)}
 .profiles svg,.mail svg{height:20px;width:20px;fill:currentColor}
-.summary{width:min(820px,88%);margin:0 auto 100px;border-top:1px solid var(--line);padding-top:48px}
+.summary{width:min(760px,90%);margin:0 auto 100px;border-top:1px solid var(--line);padding-top:48px}
 .summary>p{font-size:clamp(19px,2.1vw,25px);line-height:1.62;letter-spacing:-.022em;max-width:760px;text-wrap:pretty}
 .more,.links{font-size:15px;font-weight:600}
 .more{display:inline-block;margin-top:20px}
@@ -99,20 +105,22 @@ footer{border-top:1px solid var(--line)}
  header{padding-block:21px}
  .brand{font-size:14px}
  nav{gap:18px;font-size:12px}
- .intro{gap:5%;grid-template-columns:1fr 42%}
+ .intro{column-gap:5%;grid-template-columns:minmax(0,1fr) 43%}
  .mail{font-size:14px}
  .role{font-size:16px}
- .affiliation{font-size:13px}
+ .affiliation{font-size:13px;text-wrap:balance}
  .profiles{gap:1px}
  .listing a{grid-template-columns:72px 1fr auto;gap:8px 14px}
  .listing img{width:100%;height:auto}
  .listing b{font-size:16px}
 }
-@media(max-width:600px){
- header{flex-direction:column;gap:5px}
- nav{width:100%;justify-content:center;gap:clamp(10px,4vw,25px)}
- .intro{display:flex;flex-direction:column-reverse;gap:28px;padding:16px 0 46px;text-align:center}
- .portrait{width:min(53vw,220px);aspect-ratio:.86}
+@media(max-width:650px){
+ header{flex-direction:column;gap:0;padding-block:6px}
+ header nav{width:100%;justify-content:center;gap:clamp(6px,3vw,19px)}
+ .cv-links{gap:2px}
+ .cv-links a:last-child{min-width:32px}
+ .intro{grid-template-areas:"portrait" "identity";grid-template-columns:100%;row-gap:clamp(20px,3svh,28px);padding:14px 0 44px;text-align:center}
+ .portrait{width:clamp(150px,min(54vw,27svh),215px);aspect-ratio:.86}
  .signature{text-align:center;font-size:clamp(50px,13vw,74px);margin:0 0 12px;line-height:1.1}
  .signature br{display:none}
  .profiles{margin-inline:auto;justify-content:center}
@@ -147,8 +155,40 @@ footer{border-top:1px solid var(--line)}
 @media(max-width:370px){
  nav{font-size:11px}
  .intro{width:94%}
+ header nav{gap:7px}
  .availability{gap:12px}
 }
 @media(prefers-reduced-motion:reduce){
  .profiles a:hover{transform:none}
+}
+
+@media(max-width:650px) and (max-height:680px){
+ header{padding-block:0}
+ .intro{padding-top:8px;row-gap:18px}
+ .portrait{width:clamp(135px,min(49vw,25svh),170px)}
+ .signature{margin-bottom:5px}
+ .availability{margin:4px 0 0}
+}
+@media(min-width:651px) and (max-height:640px){
+ header{padding-block:12px}
+ .intro{padding-block:22px 40px}
+ .portrait{max-width:65svh}
+ .signature{font-size:clamp(58px,13svh,84px)}
+}
+@media(min-width:651px) and (max-height:510px){
+ header{padding-block:5px}
+ .intro{padding-top:12px;max-width:660px}
+ .signature{margin:8px 0 6px;font-size:clamp(46px,12svh,60px)}
+ .portrait{align-self:start;max-width:min(65svh,calc((100svh - 84px) * .81))}
+ .availability{margin:2px 0}
+ .profiles{margin-top:0}
+}
+@media(min-width:540px) and (max-width:650px) and (max-height:450px){
+ header{flex-direction:row}
+ header nav{width:auto;gap:12px}
+ .intro{grid-template-areas:"identity portrait";grid-template-columns:58% 38%;column-gap:4%;text-align:left;padding-top:12px}
+ .portrait{width:min(100%,60svh);aspect-ratio:1200/1482;align-self:start}
+ .signature{text-align:left;font-size:clamp(46px,8.5vw,55px)}
+ .profiles,.availability,.address{justify-content:flex-start}
+ .profiles{gap:1px;margin-left:-12px}
 }
