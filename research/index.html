@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research | Lev Kokovkin</title>
+  <meta name="description" content="Research by Lev Kokovkin at PestCLEF and DLMMDD in 2026, with a working notes paper, code and experimental results.">
+  <link rel="canonical" href="https://sigmamahdapuhka.github.io/research/">
+  <meta property="og:title" content="Research | Lev Kokovkin">
+  <meta property="og:description" content="Research by Lev Kokovkin at PestCLEF and DLMMDD in 2026, with a working notes paper, code and experimental results.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://sigmamahdapuhka.github.io/assets/lev.jpg">
+  <meta property="og:image:alt" content="Lev Kokovkin">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="shell">
+    <a class="brand" href="../index.html">Lev Kokovkin</a>
+    <nav aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../about/index.html">About</a>
+      <a href="../research/index.html" aria-current="page">Research</a>
+      <a href="../assets/Lev-Kokovkin-CV.pdf" aria-label="CV (PDF)">CV <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </nav>
+  </header>
+  <main class="page">
+    <h1>Research</h1>
+    <div class="layout">
+      <aside class="contents"><div><strong>Contents</strong><a href="#pestclef">PestCLEF 2026</a><a href="#dlmmdd">DLMMDD 2026</a></div></aside>
+      <article id="pestclef">
+        <p class="kicker">CLEF 2026 · Working notes</p>
+        <h2>Lexicon Engineering and Gradient Boosting for Plant Pest Relation Extraction</h2>
+        <p class="note">Lev Kokovkin · CEUR Workshop Proceedings, vol. 4283, pp. 4754–4778</p>
+        <p>A report might mention a crop in one sentence and describe the pest that attacks it in the next. I built a CPU-only system that turns those connections into a knowledge graph.</p>
+        <p>The system links variations of scientific names, then scores possible relationships with gradient boosting. In my experiments, the dictionary and the choice of a separate threshold for each relation mattered more than the choice of classifier.</p>
+        <p>My submission placed third on the final private leaderboard with a macro-F1 of 0.43992.</p>
+        <div class="links"><a href="https://ceur-ws.org/Vol-4283/paper346.pdf">Paper (PDF) <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/sigmaMaHDaPuHKa/pestclef-feeltheborov">Code <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/sigmaMaHDaPuHKa/pestclef-feeltheborov/blob/main/notebooks/PestCLEF_error_analysis.ipynb">Error analysis <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+      </article>
+      <article id="dlmmdd">
+        <p class="kicker">DLMMDD at ICANN 2026 · Workshop talk</p>
+        <h2>Restoring the Hidden Degradation Chain</h2>
+        <p class="note">Synthetic Image Source Attribution Challenge · Padua, Italy</p>
+        <p>Can a classifier tell which of ten generators made a synthetic face after the image has been edited? I tested how the order of preprocessing steps affects the answer.</p>
+        <p>During training, I applied one to three edits such as cropping, blurring or compression at the image’s original resolution. Only then did I resize it for the network. The resulting EfficientNetV2-S model reached 98.67% accuracy on the private leaderboard.</p>
+        <div class="links"><a href="https://github.com/sigmaMaHDaPuHKa/dlmmdd-sia">Code <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/sigmaMaHDaPuHKa/dlmmdd-sia/blob/main/best_italy.ipynb">Notebook <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/sigmaMaHDaPuHKa/dlmmdd-sia/tree/main/experiments">Experiments <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <div class="shell bottom">
+      <span>© 2026 Lev Kokovkin</span>
+      <a href="mailto:levkokovkin@gmail.com">levkokovkin@gmail.com</a>
+    </div>
+  </footer>
+</body>
+</html>
