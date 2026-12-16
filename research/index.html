@@ -4,16 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research | Lev Kokovkin</title>
-  <meta name="description" content="Research by Lev Kokovkin at PestCLEF and DLMMDD in 2026, with a working notes paper, code and experimental results.">
+  <meta name="description" content="Examples, methods and results from Lev Kokovkin’s work on plant pest reports, synthetic image attribution and geometric optimization.">
   <link rel="canonical" href="https://sigmamahdapuhka.github.io/research/">
   <meta property="og:title" content="Research | Lev Kokovkin">
-  <meta property="og:description" content="Research by Lev Kokovkin at PestCLEF and DLMMDD in 2026, with a working notes paper, code and experimental results.">
+  <meta property="og:description" content="Examples, methods and results from Lev Kokovkin’s work on plant pest reports, synthetic image attribution and geometric optimization.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://sigmamahdapuhka.github.io/assets/lev.jpg?v=3">
   <meta property="og:image:alt" content="Lev Kokovkin">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/style.css?v=4">
-  <script defer src="../assets/site.js"></script>
+  <link rel="stylesheet" href="../assets/style.css?v=5">
+  <script defer src="../assets/site.js?v=5"></script>
+  <link rel="stylesheet" href="../assets/research.css">
+  <script defer src="../assets/examples.js"></script>
 </head>
 <body id="top">
   <header class="shell">
@@ -22,36 +24,106 @@
       <a href="../index.html">Home</a>
       <a href="../about/index.html">About</a>
       <a href="../research/index.html" aria-current="page">Research</a>
-      <a href="../assets/Lev-Kokovkin-CV.pdf" aria-label="CV (PDF)">CV <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      <a href="../assets/Lev-Kokovkin-CV.pdf?v=2" aria-label="CV (PDF)">CV <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     </nav>
   </header>
-  <main class="page">
+  <main class="studies">
     <h1>Research</h1>
-    <div class="layout">
-      <aside class="contents"><div><strong>Contents</strong><a href="#pestclef">PestCLEF 2026</a><a href="#dlmmdd">DLMMDD 2026</a><a href="#packing">Square Packing</a><a href="#contact">Contact</a></div></aside>
-      <article id="pestclef">
-        <p class="kicker">CLEF 2026 · Working notes</p>
-        <h2>Lexicon Engineering and Gradient Boosting for Plant Pest Relation Extraction</h2>
-        <p class="note">Lev Kokovkin · CEUR Workshop Proceedings, vol. 4283, pp. 4754–4778</p>
-        <p>A report might mention a crop in one sentence and describe the pest that attacks it in the next. I built a CPU-only system that turns those connections into a knowledge graph.</p>
-        <p>The system links variations of scientific names, then scores possible relationships with gradient boosting. In my experiments, the dictionary and the choice of a separate threshold for each relation mattered more than the choice of classifier.</p>
-        <p>My submission placed third on the final private leaderboard with a macro-F1 of 0.43992.</p>
+    <nav class="sections" aria-label="Research projects">
+      <a href="#pestclef">PestCLEF</a>
+      <a href="#dlmmdd">DLMMDD</a>
+      <a href="#packing">Squares</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <article id="pestclef">
+      <div class="study-text">
+        <p class="kicker">PestCLEF · CLEF 2026 · Working notes</p>
+        <h2>Which plants does a pest attack?</h2>
+        <p>Plant health reports often name a pest in the title and describe the damage several paragraphs later. My task was to turn those mentions into links between pests, plants, places and dates.</p>
+        <h3>What I built</h3>
+        <p>I grouped scientific names and abbreviations in a dictionary. I then used gradient boosting to score pairs of names within a three-sentence window, with a separate decision threshold for each type of link.</p>
+        <div class="result"><strong>3rd place</strong><span>Macro-F1 <b>0.43992</b> <br>Final private leaderboard</span></div>
         <div class="links"><a href="https://ceur-ws.org/Vol-4283/paper346.pdf">Paper (PDF) <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/sigmaMaHDaPuHKa/pestclef-feeltheborov">Code <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/sigmaMaHDaPuHKa/pestclef-feeltheborov/blob/main/notebooks/PestCLEF_error_analysis.ipynb">Error analysis <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
-      </article>
-      <article id="dlmmdd">
-        <p class="kicker">DLMMDD at ICANN 2026 · Workshop talk</p>
-        <h2>Restoring the Hidden Degradation Chain</h2>
-        <p class="note">Synthetic Image Source Attribution Challenge · Padua, Italy</p>
-        <p>Can a classifier tell which of ten generators made a synthetic face after the image has been edited? I tested how the order of preprocessing steps affects the answer.</p>
-        <p>During training, I applied one to three edits such as cropping, blurring or compression at the image’s original resolution. Only then did I resize it for the network. The resulting EfficientNetV2-S model reached 98.67% accuracy on the private leaderboard.</p>
+      </div>
+      <section class="example" aria-labelledby="errors-title">
+        <p class="kicker">Error analysis · Development set</p>
+        <h3 id="errors-title">Where the model went wrong</h3>
+        <div class="choices" role="group" aria-label="Error example" hidden>
+          <button type="button" aria-pressed="true" aria-controls="missed">Missed link</button>
+          <button type="button" aria-pressed="false" aria-controls="spurious">False alarm</button>
+        </div>
+        <div id="missed">
+          <div class="relation"><em>Bursaphelenchus xylophilus</em><span>found on</span><strong>Pine tree</strong></div>
+          <p><b>Missed link.</b> The report used the plural “pine trees” far from the pest’s name. My dictionary missed that form, and the mentions fell outside the three-sentence window.</p>
+          <small>Document 103963 · Table 14</small>
+        </div>
+        <div id="spurious">
+          <div class="relation"><strong>Olive tree</strong><span>located in</span><strong>Province of Bari</strong></div>
+          <p><b>False alarm.</b> The model gave this link a score of 0.968. The report mentioned Bari as background information and never placed the affected trees there.</p>
+          <small>Document 105611 · Table 14</small>
+        </div>
+      </section>
+      <details class="citation">
+        <summary>Full citation</summary>
+        <p>Lev Kokovkin. <cite>Lexicon Engineering and Gradient Boosting for Plant Pest Relation Extraction.</cite> CLEF 2026 Working Notes, CEUR Workshop Proceedings, vol. 4283, pp. 4754–4778.</p>
+      </details>
+    </article>
+
+    <article id="dlmmdd">
+      <div class="study-text">
+        <p class="kicker">DLMMDD · ICANN 2026 · Workshop talk</p>
+        <h2>Which generator made this image?</h2>
+        <p>The challenge was to identify which of ten generators produced a synthetic face, even after edits such as compression, cropping or blur.</p>
+        <h3>What I tested</h3>
+        <p>I compared training on clean images with applying edits before or after resizing. For my submission, I simulated one to three edits at the original resolution, then resized and cropped the image for EfficientNetV2-S.</p>
+        <div class="result"><strong>98.67%</strong><span>Classification accuracy <br>Private leaderboard · 10 generators</span></div>
         <div class="links"><a href="https://github.com/sigmaMaHDaPuHKa/dlmmdd-sia">Code <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/sigmaMaHDaPuHKa/dlmmdd-sia/blob/main/best_italy.ipynb">Notebook <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/sigmaMaHDaPuHKa/dlmmdd-sia/tree/main/experiments">Experiments <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
-      </article>
-      <article id="packing">
-        <p class="kicker">Kaggle · Interactive example</p>
-        <h2>How tightly can five squares fit?</h2>
-        <p>On Kaggle, I test and refine ways to pack identical squares into a larger one. Here’s a small version you can try. Four unit squares sit in the corners. How much space can you save by rotating the fifth?</p>
+      </div>
+      <section class="example" aria-labelledby="blur-title">
+        <p class="kicker">Training example · Gaussian blur</p>
+        <h3 id="blur-title">Which details disappear first?</h3>
+        <div class="test-chart">
+          <svg viewBox="0 0 332 156" role="img" aria-label="A sharp resolution chart next to the same chart with Gaussian blur">
+            <defs>
+              <filter id="soften" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="1.25"/></filter>
+              <g id="pattern" fill="#284c42" transform="translate(78 78)">
+                <circle r="74" fill="#eeeae1"/>
+                <path id="spokes" d="M0 0L73.00 0.00 72.80 5.46ZM0 0L72.18 10.88 71.17 16.24ZM0 0L69.76 21.52 67.95 26.67ZM0 0L65.77 31.67 63.22 36.50ZM0 0L60.32 41.12 57.07 45.51ZM0 0L53.51 49.65 49.65 53.51ZM0 0L45.51 57.07 41.12 60.32ZM0 0L36.50 63.22 31.67 65.77ZM0 0L26.67 67.95 21.52 69.76ZM0 0L16.24 71.17 10.88 72.18ZM0 0L5.46 72.80 0.00 73.00ZM0 0L-5.46 72.80 -10.88 72.18ZM0 0L-16.24 71.17 -21.52 69.76ZM0 0L-26.67 67.95 -31.67 65.77ZM0 0L-36.50 63.22 -41.12 60.32ZM0 0L-45.51 57.07 -49.65 53.51ZM0 0L-53.51 49.65 -57.07 45.51ZM0 0L-60.32 41.12 -63.22 36.50ZM0 0L-65.77 31.67 -67.95 26.67ZM0 0L-69.76 21.52 -71.17 16.24ZM0 0L-72.18 10.88 -72.80 5.46ZM0 0L-73.00 0.00 -72.80 -5.46ZM0 0L-72.18 -10.88 -71.17 -16.24ZM0 0L-69.76 -21.52 -67.95 -26.67ZM0 0L-65.77 -31.67 -63.22 -36.50ZM0 0L-60.32 -41.12 -57.07 -45.51ZM0 0L-53.51 -49.65 -49.65 -53.51ZM0 0L-45.51 -57.07 -41.12 -60.32ZM0 0L-36.50 -63.22 -31.67 -65.77ZM0 0L-26.67 -67.95 -21.52 -69.76ZM0 0L-16.24 -71.17 -10.88 -72.18ZM0 0L-5.46 -72.80 -0.00 -73.00ZM0 0L5.46 -72.80 10.88 -72.18ZM0 0L16.24 -71.17 21.52 -69.76ZM0 0L26.67 -67.95 31.67 -65.77ZM0 0L36.50 -63.22 41.12 -60.32ZM0 0L45.51 -57.07 49.65 -53.51ZM0 0L53.51 -49.65 57.07 -45.51ZM0 0L60.32 -41.12 63.22 -36.50ZM0 0L65.77 -31.67 67.95 -26.67ZM0 0L69.76 -21.52 71.17 -16.24ZM0 0L72.18 -10.88 72.80 -5.46Z"/>
+                <circle r="6" fill="#eeeae1"/>
+              </g>
+            </defs>
+            <use href="#pattern"/>
+            <g filter="url(#soften)"><use href="#pattern" x="176"/></g>
+          </svg>
+          <span>Original</span><span>After blur</span>
+        </div>
+        <div class="blur-control" hidden>
+          <label for="blur">Blur radius <output id="radius" for="blur">1.25 px</output></label>
+          <input type="range" id="blur" min="0.25" max="2.2" step="0.05" value="1.25">
+        </div>
+        <p>The narrow lines near the center merge first. This test pattern illustrates one training edit. The slider uses the same range as my notebook.</p>
+        <small>Example training sequence</small>
+        <p class="pipeline">Blur → JPEG compression → Resize to 416 × 416 → Crop to 384 × 384</p>
+      </section>
+    </article>
+
+    <article id="packing">
+      <div class="study-text">
+        <p class="kicker">Kaggle · Squares in Squares · Optimization</p>
+        <h2>Can the same squares fit in a smaller box?</h2>
+        <p>For each set of unit squares, the goal is to shrink the enclosing square without letting any pieces overlap or cross the boundary.</p>
+        <h3>What I changed</h3>
+        <p>I started from a public solution by Kaliden Aiarys. I kept the angles fixed and used linear programming to shift the squares. I checked the saved coordinates for overlaps and measured the box again.</p>
+        <div class="result"><strong>2 layouts</strong><span>Smaller boxes for <b>753</b> and <b>805</b> squares <br>Notebook v27 · 1,000 layouts checked</span></div>
+        <div class="links"><a href="https://www.kaggle.com/code/sigmaborov/squares-in-squares-certified-contact-polish?scriptVersionId=382689407">View Kaggle notebook <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+      </div>
+      <section class="example" aria-labelledby="fit-title">
+        <p class="kicker">Five unit squares</p>
+        <h3 id="fit-title">Close the gaps</h3>
+        <p>Reduce the gap without rotating the center square. Then try a different angle and compare the smallest box you can get.</p>
         <figure class="packing">
-          <svg viewBox="-156 -156 312 312" role="img" aria-label="Four unit squares in the corners of a box, with a fifth square in the center">
+          <svg viewBox="-172 -172 344 344" role="img" aria-label="Four unit squares in the corners of a box, with a fifth square in the center">
             <rect id="box" x="-150" y="-150" width="300" height="300" fill="none"/>
             <g fill="#e1dad2">
               <rect class="corner" x="-150" y="-150" width="100" height="100"/>
@@ -63,17 +135,18 @@
           </svg>
           <figcaption>
             <div class="packing-controls" hidden>
+              <label for="slack">Extra space <output id="space" for="slack">0.20</output></label>
+              <input id="slack" type="range" min="0" max="0.35" value="0.20" step="0.01">
               <label for="angle">Rotation <output id="degrees" for="angle">0°</output></label>
-              <input id="angle" type="range" min="0" max="45" value="28" step="1">
-              <div>Box side <output id="side" for="angle">3.000</output></div>
+              <input id="angle" type="range" min="0" max="45" value="45" step="1">
+              <div>Box side <output id="side" for="angle slack">3.000</output></div>
             </div>
-            <p>At 0°, the box is 3 units wide. At 45°, it’s about 2.707 units wide. The five squares stay the same size.</p>
+            <p>Set extra space to zero. At 45°, the box is about 2.707 units wide. At 0°, it needs 3 units.</p>
           </figcaption>
         </figure>
-        <p>In the competition, I check public solutions for overlaps and use linear programming to adjust the positions while keeping the angles fixed.</p>
-        <div class="links"><a href="https://www.kaggle.com/code/sigmaborov/squares-in-squares-certified-contact-polish">View Kaggle notebook <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
-      </article>
-      <section class="contact" id="contact">
+      </section>
+    </article>
+    <section class="contact" id="contact">
         <h2>Get in touch</h2>
         <p>I’m open to ML engineering roles and research collaborations. Email me or send me a message on Telegram or Instagram with a few lines about your project.</p>
         <div class="address">
@@ -84,7 +157,6 @@
       </div>
         <div class="links"><a href="mailto:levkokovkin@gmail.com?subject=Machine%20learning%20opportunity">Discuss a role <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="mailto:levkokovkin@gmail.com?subject=Research%20collaboration">Collaborate <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="https://t.me/xbebra">Telegram <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="https://www.instagram.com/kokovkin_lev/">Instagram <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
       </section>
-    </div>
   </main>
   <footer>
     <div class="shell bottom">

@@ -20,6 +20,7 @@ for (const button of document.querySelectorAll('.copy')) {
 
 const angle = document.querySelector('#angle');
 if (angle) {
+  const slack = document.querySelector("#slack");
   const box = document.querySelector('#box');
   const corners = document.querySelectorAll('.corner');
   const center = document.querySelector('#center');
@@ -27,7 +28,8 @@ if (angle) {
     const degrees = angle.valueAsNumber;
     const radians = degrees * Math.PI / 180;
     // At contact, the projection of the inner corner on the rotated axis is 1/2.
-    const side = 2 + 1 / (Math.sin(radians) + Math.cos(radians));
+    const side = 2 + 1 / (Math.sin(radians) + Math.cos(radians)) + slack.valueAsNumber;
+    document.querySelector("#space").value = slack.valueAsNumber.toFixed(2);
     const radius = 50 * side;
     for (const axis of ['x', 'y']) box.setAttribute(axis, -radius);
     for (const size of ['width', 'height']) box.setAttribute(size, 2 * radius);
@@ -40,6 +42,7 @@ if (angle) {
     document.querySelector('#side').value = side.toFixed(3);
     angle.setAttribute('aria-valuetext', degrees + ' degrees');
   };
+  slack.addEventListener("input", updatePacking);
   angle.addEventListener('input', updatePacking);
   updatePacking();
   angle.parentElement.hidden = false;
