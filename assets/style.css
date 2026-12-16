@@ -23,7 +23,7 @@ nav a[aria-current],nav a:hover{border-color:currentColor}
 nav svg,.links svg,.more svg{width:1em;height:1em;vertical-align:-.13em}
 main{flex:1}
 .intro{display:grid;grid-template-columns:1fr 40%;align-items:center;gap:8%;width:min(830px,88%);margin:0 auto;padding-block:clamp(74px,10vh,120px) clamp(90px,13vh,146px)}
-.portrait{width:100%;height:auto;aspect-ratio: .81;border-radius:50%;object-fit:cover;filter:saturate(.76)}
+.portrait{width:100%;height:auto;aspect-ratio: .81;border-radius:50%;object-fit:cover}
 .signature{font:400 clamp(70px,8.2vw,98px)/.93 Aurore,cursive;text-transform:none;text-align:left;letter-spacing:-.015em;margin:22px 0 17px -2px;color:#100f0e}
 .role{font-size:18px;font-weight:600;margin-bottom:2px}
 .affiliation{font-size:15px;color:var(--gray)}
