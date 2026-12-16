@@ -29,7 +29,7 @@ main{flex:1}
 .affiliation{font-size:15px;color:var(--gray)}
 .mail{font-size:15px;gap:9px;min-height:44px;font-weight:500;letter-spacing:.005em}
 .mail:hover{text-decoration:underline}
-.profiles{gap:12px;margin:3px 0 0 -12px}
+.profiles{gap:7px;margin:3px 0 0 -12px}
 .profiles a{display:grid;place-items:center;width:44px;height:44px;transition:transform .18s ease}
 .profiles a:hover{transform:translateY(-3px)}
 .profiles svg,.mail svg{height:20px;width:20px;fill:currentColor}
@@ -103,7 +103,7 @@ footer{border-top:1px solid var(--line)}
  .mail{font-size:14px}
  .role{font-size:16px}
  .affiliation{font-size:13px}
- .profiles{gap:12px}
+ .profiles{gap:1px}
  .listing a{grid-template-columns:72px 1fr auto;gap:8px 14px}
  .listing img{width:100%;height:auto}
  .listing b{font-size:16px}
@@ -117,7 +117,7 @@ footer{border-top:1px solid var(--line)}
  .signature br{display:none}
  .profiles{margin-inline:auto;justify-content:center}
  .address,.availability{justify-content:center}
- .profiles{gap:10px;margin-top:0}
+ .profiles{gap:clamp(0px,calc(15vw - 46px),9px);margin-top:0}
  .page{padding:30px 0 72px}
  .layout{margin-top:42px}
  .layout section+section,.layout article+article{margin-top:40px}
